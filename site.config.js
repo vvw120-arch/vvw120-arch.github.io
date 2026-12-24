@@ -7,11 +7,13 @@
  * wechatName 微信联系人显示名称
  * note       添加好友时的提示语
  * phone      选填，如留空则不显示电话入口
+ * showWechatId 是否公开显示微信号文字与复制入口；false 时仅展示二维码
  *
  * 留空时页面会显示「待配置」提示卡片，方便交付前检查。
  */
 window.SITE_CONFIG = {
   wechatId: 'vvw121',
+  showWechatId: false,
   wechatQr: 'assets/images/wechat-qr.png',
   wechatName: '元符道人 · 郑学进道长',
   note: '添加时请备注「符箓咨询」，便于一对一沟通',

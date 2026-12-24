@@ -7,6 +7,7 @@
 
   var cfg = window.SITE_CONFIG || {};
   var wechatId = (cfg.wechatId || '').trim();
+  var showWechatId = cfg.showWechatId !== false;
   var wechatQr = (cfg.wechatQr || '').trim();
   var wechatName = cfg.wechatName || '元符道人 · 郑学进道长';
   var note = cfg.note || '添加时请备注「符箓咨询」，便于一对一沟通';
@@ -86,8 +87,8 @@
       '<p class="qr-card-head">' + escapeHtml(wechatName) + '</p>' +
       '<p class="qr-card-sub">扫码添加 · 一对一沟通</p>' +
       qrMarkup() +
-      '<div class="qr-id-row"><span>微信号</span><strong>' + (wechatId ? escapeHtml(wechatId) : '待填写') + '</strong>' +
-      (wechatId ? '<button class="btn-copy" type="button" data-copy-wechat>复制</button>' : '') + '</div>' +
+      (showWechatId ? '<div class="qr-id-row"><span>微信号</span><strong>' + (wechatId ? escapeHtml(wechatId) : '待填写') + '</strong>' +
+      (wechatId ? '<button class="btn-copy" type="button" data-copy-wechat>复制</button>' : '') + '</div>' : '') +
       '<p class="qr-note">' + escapeHtml(note) + '</p>' +
       (showHint && !wechatId ? '<p class="qr-config-hint">配置提示：在 site.config.js 填写 wechatId 与 wechatQr 后，此处将自动替换为真实微信信息。</p>' : '') +
       '</div>';
@@ -95,6 +96,11 @@
 
   var contactCard = document.getElementById('contactCard');
   if (contactCard) contactCard.innerHTML = contactCardMarkup(true);
+  if (showWechatId) {
+    document.querySelectorAll('[data-copy-wechat][hidden], .modal-id-row[hidden]').forEach(function (el) {
+      el.removeAttribute('hidden');
+    });
+  }
 
   /* ---------- 通用提示 ---------- */
   var toast = document.getElementById('toast');
@@ -142,7 +148,7 @@
     if (!modal) return;
     lastFocused = document.activeElement;
     if (modalQr) modalQr.innerHTML = qrMarkup();
-    if (modalId) modalId.textContent = wechatId || '待填写（见 site.config.js）';
+    if (modalId && showWechatId) modalId.textContent = wechatId || '待填写（见 site.config.js）';
     if (modalNote) modalNote.textContent = note;
     if (modalTemplate) modalTemplate.textContent = buildInquiry(topic);
     modal.hidden = false;
@@ -165,7 +171,7 @@
     if (inquireBtn) { openWechatModal(inquireBtn.getAttribute('data-inquire')); return; }
 
     var copyWechatBtn = e.target.closest('[data-copy-wechat]');
-    if (copyWechatBtn) { copyText(wechatId, '微信号已复制：' + wechatId); return; }
+    if (copyWechatBtn) { if (showWechatId) copyText(wechatId, '微信号已复制：' + wechatId); return; }
 
     var copyTemplateBtn = e.target.closest('[data-copy-template]');
     if (copyTemplateBtn && modalTemplate) { copyText(modalTemplate.textContent, '咨询开场语已复制'); return; }
