@@ -589,7 +589,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .faq-item.is-open .faq-q i::after { opacity: 0; }
 .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
 .faq-a p { padding: 0 32px 22px 4px; font-size: 14px; color: var(--ink-soft); line-height: 2; }
-.faq-item.is-open .faq-a { max-height: 300px; }
+.faq-item.is-open .faq-a { max-height: 520px; }
 
 /* ---------- 微信转化区 ---------- */
 .contact-section {

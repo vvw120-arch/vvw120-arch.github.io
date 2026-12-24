@@ -77,7 +77,7 @@
   /* ---------- 微信二维码卡片 ---------- */
   function qrMarkup() {
     if (wechatQr) {
-      return '<div class="qr-box"><img src="' + escapeHtml(wechatQr) + '" alt="微信二维码"></div>';
+      return '<div class="qr-box"><img src="' + escapeHtml(wechatQr) + '" alt="元符道场请符对接微信二维码"></div>';
     }
     return '<div class="qr-box"><div class="qr-placeholder"><strong>微信二维码</strong><small>将二维码图片放入 assets/images/ 并在 site.config.js 中填写路径即可显示</small></div></div>';
   }
